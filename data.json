@@ -1,0 +1,14 @@
+{
+  "qrCode": "",
+  "coaches": [
+    {"id":"c1","name":"姚妙","tier":"diamond","photo":"https://img2.baidu.com/it/u=3147390932,1522231525&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=667","achievements":"UTMB三冠王 ITRA世界前列","specialties":"长距离越野 高海拔适应","price":"3500元/课时","tags":["越野跑","耐力训练","高海拔"],"mbti":"ISTJ","motto":"不被定义的人生才有无限可能"},
+    {"id":"c2","name":"贾俄仁加","tier":"diamond","photo":"https://img0.baidu.com/it/u=3693031614,2488444741&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500","achievements":"2018 UTMB CCC组冠军","specialties":"马拉松 越野跑 速度训练","price":"3200元/课时","tags":["速度训练","马拉松","越野技术"],"mbti":"ENTP","motto":"突破极限从每一次训练开始"},
+    {"id":"c3","name":"向付召","tier":"diamond","photo":"","achievements":"UTMB亚洲女子第一","specialties":"女子越野 长距离耐力","price":"3000元/课时","tags":["女子训练","长距离","耐力"],"mbti":"INFJ","motto":"山野之间找到真实的自己"},
+    {"id":"c4","name":"运艳桥","tier":"platinum","photo":"","achievements":"中国越野跑先驱 多项冠军","specialties":"越野技术 户外生存","price":"2000元/课时","tags":["越野技术","户外生存","领队"],"mbti":"ESTP","motto":"经验是最好的老师"},
+    {"id":"c5","name":"张伟强","tier":"platinum","photo":"","achievements":"巨人之旅330公里亚洲纪录","specialties":"超长距离 心理建设","price":"1800元/课时","tags":["超长距离","心理建设","耐力"],"mbti":"INTJ","motto":"74小时的坚持换来永恒的记忆"},
+    {"id":"c6","name":"陈盆滨","tier":"platinum","photo":"","achievements":"首位中国UTMB完赛者","specialties":"极限挑战 耐力训练","price":"1600元/课时","tags":["极限挑战","耐力","毅力"],"mbti":"ISFP","motto":"每一步都是对自我的超越"},
+    {"id":"c7","name":"邢如伶","tier":"gold","photo":"","achievements":"国内多项百公里冠军","specialties":"百公里赛事 入门指导","price":"800元/课时","tags":["百公里","入门指导","赛事策略"],"mbti":"ESFJ","motto":"安全完赛是最重要的目标"},
+    {"id":"c8","name":"蒋汶利","tier":"gold","photo":"","achievements":"TORX百公里女子冠军","specialties":"女子越野 社群运营","price":"700元/课时","tags":["女子越野","社群","基础训练"],"mbti":"ENFP","motto":"野够 了才知道自己多强大"},
+    {"id":"c9","name":"白斌","tier":"gold","photo":"","achievements":"极限探险家 南极马拉松","specialties":"极限探险 耐力挑战","price":"600元/课时","tags":["极限探险","耐力","意志力"],"mbti":"ISTP","motto":"世界很大用脚步去丈量"}
+  ]
+}

@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嵬·教练花名册 管理后台</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg-deep:#050508;--bg-card:#0a0a10;--bg-card2:#12121a;--text-primary:#e8e6f0;--text-muted:#8a8599;--border:rgba(255,255,255,0.08);--cyan:#00f0ff;--magenta:#ff00a0;--gold:#ffd700;--purple:#a855f7;--teal:#14b8a6;--green:#22c55e;--diamond:#b9f2ff;--platinum:#e5e4e2;--gold-color:#d4af37;--wechat:#07C160}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg-deep);color:var(--text-primary);font-family:'Noto Serif SC',serif;min-height:100vh;display:flex;position:relative}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(168,85,247,0.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(0,240,255,0.12) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(255,0,160,0.08) 0%,transparent 60%);pointer-events:none;z-index:0;animation:aurora 20s ease-in-out infinite}
+@keyframes aurora{0%,100%{opacity:1}50%{opacity:0.8}}
+.sidebar{position:relative;z-index:1;width:260px;flex-shrink:0;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;position:sticky;top:0;overflow-y:auto}
+.sidebar-logo{padding:28px 20px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo h1{font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--magenta),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-logo p{font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace;letter-spacing:1px;margin-top:4px}
+.sidebar-nav{padding:16px 12px;flex:1}
+.nav-section{margin-bottom:20px}
+.nav-section-label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;padding:0 8px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--text-muted);font-size:13px;transition:all 0.2s}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text-primary)}
+.nav-item.active{background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(0,240,255,0.1));color:var(--cyan);border:1px solid rgba(0,240,255,0.2)}
+.sidebar-footer{padding:16px;border-top:1px solid var(--border)}
+.sidebar-footer a{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--border);color:var(--text-muted);font-size:12px;font-family:'Space Mono',monospace;text-decoration:none;transition:all 0.2s}
+.sidebar-footer a:hover{border-color:var(--cyan);color:var(--cyan)}
+.main{position:relative;z-index:1;flex:1;overflow-y:auto;padding:40px;max-width:1000px}
+.section-title{font-size:28px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,var(--cyan),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-sub{color:var(--text-muted);font-size:13px;margin-bottom:32px;font-family:'Space Mono',monospace}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:24px;backdrop-filter:blur(10px)}
+.card-title{font-size:14px;font-weight:600;margin-bottom:20px;color:var(--wechat)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-family:'Noto Serif SC',serif;font-size:14px;padding:10px 14px;outline:none;transition:all 0.2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,0.1)}
+.field textarea{resize:vertical;min-height:80px}
+.field select{background:var(--bg-card2)}
+.qr-preview{width:200px;height:200px;margin:16px auto;background:var(--bg-card2);border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--border);overflow:hidden}
+.qr-preview img{width:100%;height:100%;object-fit:cover}
+.qr-hint{font-size:12px;color:var(--text-muted);text-align:center;margin-top:8px;font-family:'Space Mono',monospace}
+.coach-list{display:flex;flex-direction:column;gap:16px}
+.coach-item{background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.coach-header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.coach-photo{width:80px;height:80px;border-radius:12px;background:var(--bg-deep);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;flex-shrink:0;border:1px solid var(--border)}
+.coach-photo img{width:100%;height:100%;object-fit:cover}
+.coach-title{flex:1}
+.coach-title input{font-size:18px;font-weight:600;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text-primary);outline:none;width:100%;padding-bottom:4px}
+.coach-title input:focus{border-bottom-color:var(--cyan)}
+.tier-select{display:flex;gap:8px;margin-top:8px}
+.tier-btn{padding:6px 14px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);background:transparent;color:var(--text-muted)}
+.tier-btn:hover{border-color:var(--cyan)}
+.tier-btn.active-d{border-color:var(--diamond);color:var(--diamond);background:rgba(185,242,255,0.1)}
+.tier-btn.active-p{border-color:var(--platinum);color:var(--platinum);background:rgba(229,228,226,0.1)}
+.tier-btn.active-g{border-color:var(--gold-color);color:var(--gold-color);background:rgba(212,175,55,0.1)}
+.coach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.2);color:var(--cyan);font-size:12px}
+.tag button{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px}
+.tag button:hover{color:#ff6b6b}
+.tag-input-row{display:flex;gap:8px;margin-top:8px}
+.tag-input-row input{flex:1;background:rgba(255,255,255,0.04);border:1px dashed var(--border);border-radius:8px;color:var(--text-primary);padding:8px 12px;font-size:13px;outline:none}
+.tag-input-row input:focus{border-color:var(--cyan);border-style:solid}
+.tag-input-row button{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text-muted);padding:8px 16px;cursor:pointer;font-size:12px}
+.tag-input-row button:hover{border-color:var(--cyan);color:var(--cyan)}
+.del-btn{margin-top:16px;background:rgba(255,0,160,0.08);border:1px solid rgba(255,0,160,0.2);border-radius:8px;color:var(--magenta);font-size:12px;padding:8px 16px;cursor:pointer;font-family:'Space Mono',monospace}
+.del-btn:hover{background:rgba(255,0,160,0.15)}
+.add-btn{width:100%;padding:16px;border:2px dashed var(--border);border-radius:12px;background:transparent;color:var(--text-muted);font-size:14px;cursor:pointer;font-family:'Space Mono',monospace;letter-spacing:1px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.add-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,0.05)}
+.actions{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.page-section{display:none}
+.page-section.active{display:block}
+.save-bar{position:fixed;bottom:24px;right:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 40px rgba(0,0,0,0.5);z-index:100;backdrop-filter:blur(10px)}
+.save-status{font-size:12px;color:var(--text-muted);font-family:'Space Mono',monospace;min-width:80px}
+.save-status.saved{color:var(--green)}
+.btn{padding:10px 24px;border-radius:10px;border:none;font-family:'Space Mono',monospace;font-size:12px;cursor:pointer;transition:all 0.2s;letter-spacing:1px}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;font-weight:700}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(168,85,247,0.3)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-danger{border-color:rgba(255,0,160,0.3);color:var(--magenta)}
+.btn-danger:hover{border-color:var(--magenta);background:rgba(255,0,160,0.08)}
+.toast{position:fixed;top:20px;right:20px;background:var(--bg-card);border:1px solid var(--cyan);border-radius:12px;padding:14px 24px;color:var(--cyan);font-family:'Space Mono',monospace;font-size:13px;z-index:200;opacity:0;transform:translateY(-10px);transition:all 0.3s}
+.toast.show{opacity:1;transform:translateY(0)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:4px}
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;height:auto;position:static}.main{padding:24px}.coach-grid{grid-template-columns:1fr}.save-bar{bottom:12px;right:12px;left:12px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo"><h1>嵬·教练花名册</h1><p>MANAGEMENT</p></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">设置</div>
+      <div class="nav-item active" data-page="settings" onclick="switchPage(this)">全局设置</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">教练</div>
+      <div class="nav-item" data-page="coaches" onclick="switchPage(this)">教练管理</div>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><a href="index.html" target="_blank">预览前台</a></div>
+</aside>
+<main class="main">
+  <section class="page-section active" id="page-settings">
+    <h2 class="section-title">全局设置</h2>
+    <p class="section-sub">配置微信咨询二维码</p>
+    <div class="card">
+      <div class="card-title">微信咨询二维码</div>
+      <div class="field"><label>二维码图片链接</label><input type="text" id="f-qrCode" placeholder="https://example.com/qr.png"></div>
+      <div class="qr-preview" id="qr-preview" onclick="document.getElementById('qr-file').click()"><span style="color:var(--text-muted)">点击上传二维码</span></div>
+      <p class="qr-hint">点击上方预览区域上传图片</p>
+      <input type="file" id="qr-file" accept="image/*" style="display:none" onchange="uploadQR(this)">
+    </div>
+  </section>
+  <section class="page-section" id="page-coaches">
+    <h2 class="section-title">教练管理</h2>
+    <p class="section-sub">添加、编辑或删除教练信息</p>
+    <div class="actions">
+      <button class="btn btn-outline" onclick="exportData()">导出 JSON</button>
+      <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">导入 JSON</button>
+      <button class="btn btn-danger" onclick="resetData()">恢复默认</button>
+    </div>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(this)">
+    <div class="coach-list" id="coach-list"></div>
+    <button class="add-btn" onclick="addCoach()">+ 添加新教练</button>
+  </section>
+</main>
+<div class="save-bar">
+  <span class="save-status" id="save-status">未保存</span>
+  <button class="btn btn-outline" onclick="preview()">预览前台</button>
+  <button class="btn btn-primary" onclick="saveAll()">保存</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var DEFAULT_DATA={qrCode:"",coaches:[
+{id:"c1",name:"姚妙",tier:"diamond",photo:"https://img2.baidu.com/it/u=3147390932,1522231525&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=667",achievements:"UTMB三冠王 ITRA世界前列",specialties:"长距离越野 高海拔适应",price:"3500元/课时",tags:["越野跑","耐力训练","高海拔"],mbti:"ISTJ",motto:"不被定义的人生才有无限可能"},
+{id:"c2",name:"贾俄仁加",tier:"diamond",photo:"https://img0.baidu.com/it/u=3693031614,2488444741&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",achievements:"2018 UTMB CCC组冠军",specialties:"马拉松 越野跑 速度训练",price:"3200元/课时",tags:["速度训练","马拉松","越野技术"],mbti:"ENTP",motto:"突破极限从每一次训练开始"},
+{id:"c3",name:"向付召",tier:"diamond",photo:"",achievements:"UTMB亚洲女子第一",specialties:"女子越野 长距离耐力",price:"3000元/课时",tags:["女子训练","长距离","耐力"],mbti:"INFJ",motto:"山野之间找到真实的自己"},
+{id:"c4",name:"运艳桥",tier:"platinum",photo:"",achievements:"中国越野跑先驱 多项冠军",specialties:"越野技术 户外生存",price:"2000元/课时",tags:["越野技术","户外生存","领队"],mbti:"ESTP",motto:"经验是最好的老师"},
+{id:"c5",name:"张伟强",tier:"platinum",photo:"",achievements:"巨人之旅330公里亚洲纪录",specialties:"超长距离 心理建设",price:"1800元/课时",tags:["超长距离","心理建设","耐力"],mbti:"INTJ",motto:"74小时的坚持换来永恒的记忆"},
+{id:"c6",name:"陈盆滨",tier:"platinum",photo:"",achievements:"首位中国UTMB完赛者",specialties:"极限挑战 耐力训练",price:"1600元/课时",tags:["极限挑战","耐力","毅力"],mbti:"ISFP",motto:"每一步都是对自我的超越"},
+{id:"c7",name:"邢如伶",tier:"gold",photo:"",achievements:"国内多项百公里冠军",specialties:"百公里赛事 入门指导",price:"800元/课时",tags:["百公里","入门指导","赛事策略"],mbti:"ESFJ",motto:"安全完赛是最重要的目标"},
+{id:"c8",name:"蒋汶利",tier:"gold",photo:"",achievements:"TORX百公里女子冠军",specialties:"女子越野 社群运营",price:"700元/课时",tags:["女子越野","社群","基础训练"],mbti:"ENFP",motto:"野够了才知道自己多强大"},
+{id:"c9",name:"白斌",tier:"gold",photo:"",achievements:"极限探险家 南极马拉松",specialties:"极限探险 耐力挑战",price:"600元/课时",tags:["极限探险","耐力","意志力"],mbti:"ISTP",motto:"世界很大用脚步去丈量"}
+]};
+var appData=JSON.parse(JSON.stringify(DEFAULT_DATA)),STORAGE_KEY="WeiCoachData";
+function init(){try{var s=localStorage.getItem(STORAGE_KEY);if(s)appData=JSON.parse(s);}catch(e){}populate();renderCoaches();}
+function populate(){document.getElementById("f-qrCode").value=appData.qrCode||"";updateQRPreview();}
+function updateQRPreview(){var p=document.getElementById("qr-preview");if(appData.qrCode){p.innerHTML='<img src="'+appData.qrCode+'" alt="QR">';}else{p.innerHTML='<span style="color:var(--text-muted)">点击上传二维码</span>';}}
+function uploadQR(input){var file=input.files[0];if(!file)return;var r=new FileReader();r.onload=function(e){appData.qrCode=e.target.result;updateQRPreview();markDirty();toast("二维码已上传");};r.readAsDataURL(file);}
+function renderCoaches(){var l=document.getElementById("coach-list");l.innerHTML=appData.coaches.map(function(c){return renderCoachCard(c);}).join("");}
+function renderCoachCard(c){
+  var tierBtns='<div class="tier-select"><button class="tier-btn '+(c.tier==='diamond'?'active-d':'')+'" onclick="setTier(\''+c.id+'\',\'diamond\')">💎 钻石</button><button class="tier-btn '+(c.tier==='platinum'?'active-p':'')+'" onclick="setTier(\''+c.id+'\',\'platinum\')">💎 铂金</button><button class="tier-btn '+(c.tier==='gold'?'active-g':'')+'" onclick="setTier(\''+c.id+'\',\'gold\')">🏅 黄金</button></div>';
+  var tags=(c.tags||[]).map(function(t,i){return '<div class="tag"><span>'+esc(t)+'</span><button onclick="removeTag(\''+c.id+'\','+i+')">×</button></div>';}).join("");
+  var photo=c.photo?'<img src="'+c.photo+'">':(c.name?c.name[0]:'人');
+  return '<div class="coach-item" id="ci-'+c.id+'">'+
+    '<div class="coach-header"><div class="coach-photo" onclick="document.getElementById(\'pf-'+c.id+'\').click()">'+photo+'</div><div class="coach-title"><input type="text" value="'+esc(c.name)+'" oninput="upd(\''+c.id+'\',\'name\',this.value)" placeholder="姓名">'+tierBtns+'</div></div>'+
+    '<input type="file" id="pf-'+c.id+'" accept="image/*" style="display:none" onchange="uploadPhoto(\''+c.id+'\',this)">'+
+    '<div class="field" style="margin-top:12px"><label>照片URL</label><input type="text" value="'+esc(c.photo||'')+'" oninput="upd(\''+c.id+'\',\'photo\',this.value)" placeholder="https://..."></div>'+
+    '<div class="coach-grid">'+
+      '<div class="field"><label>战绩</label><input type="text" value="'+esc(c.achievements)+'" oninput="upd(\''+c.id+'\',\'achievements\',this.value)"></div>'+
+      '<div class="field"><label>擅长点</label><input type="text" value="'+esc(c.specialties)+'" oninput="upd(\''+c.id+'\',\'specialties\',this.value)"></div>'+
+      '<div class="field"><label>单价</label><input type="text" value="'+esc(c.price)+'" oninput="upd(\''+c.id+'\',\'price\',this.value)"></div>'+
+      '<div class="field"><label>MBTI</label><input type="text" value="'+esc(c.mbti)+'" oninput="upd(\''+c.id+'\',\'mbti\',this.value)"></div>'+
+    '</div>'+
+    '<div class="field" style="margin-top:12px"><label>一句话宣言</label><input type="text" value="'+esc(c.motto)+'" oninput="upd(\''+c.id+'\',\'motto\',this.value)"></div>'+
+    '<div class="field" style="margin-top:12px"><label>标签</label></div>'+
+    '<div class="tags-wrap" id="tw-'+c.id+'">'+tags+'</div>'+
+    '<div class="tag-input-row"><input type="text" id="ti-'+c.id+'" placeholder="输入标签后回车添加" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTag(\''+c.id+'\')}"><button onclick="addTag(\''+c.id+'\')">添加</button></div>'+
+    '<button class="del-btn" onclick="delCoach(\''+c.id+'\')">删除教练</button>'+
+  '</div>';
+}
+function setTier(id,tier){appData.coaches.forEach(function(c){if(c.id===id)c.tier=tier;});renderCoaches();markDirty();}
+function upd(id,f,v){appData.coaches.forEach(function(c){if(c.id===id)c[f]=v;});markDirty();}
+function addTag(id){var input=document.getElementById("ti-"+id),val=input.value.trim();if(!val)return;appData.coaches.forEach(function(c){if(c.id===id){if(!c.tags)c.tags=[];if(c.tags.indexOf(val)===-1)c.tags.push(val);}});input.value="";renderTags(id);markDirty();}
+function removeTag(id,idx){appData.coaches.forEach(function(c){if(c.id===id)c.tags.splice(idx,1);});renderTags(id);markDirty();}
+function renderTags(id){appData.coaches.forEach(function(c){if(c.id===id){var el=document.getElementById("tw-"+id);if(el)el.innerHTML=c.tags.map(function(t,i){return '<div class="tag"><span>'+esc(t)+'</span><button onclick="removeTag(\''+c.id+'\','+i+')">×</button></div>';}).join("");}});}
+function uploadPhoto(id,input){var file=input.files[0];if(!file)return;var r=new FileReader();r.onload=function(e){appData.coaches.forEach(function(c){if(c.id===id)c.photo=e.target.result;});renderCoaches();markDirty();toast("照片已上传");};r.readAsDataURL(file);}
+function delCoach(id){if(!confirm("确定删除该教练？"))return;appData.coaches=appData.coaches.filter(function(c){return c.id!==id;});renderCoaches();markDirty();}
+function addCoach(){var id="c"+Date.now();appData.coaches.push({id:id,name:"",tier:"gold",photo:"",achievements:"",specialties:"",price:"",tags:[],mbti:"",motto:""});renderCoaches();setTimeout(function(){var el=document.getElementById("ci-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},50);markDirty();}
+function switchPage(el){document.querySelectorAll(".nav-item").forEach(function(i){i.classList.remove("active");});el.classList.add("active");var p=el.dataset.page;document.querySelectorAll(".page-section").forEach(function(s){s.classList.remove("active");});document.getElementById("page-"+p).classList.add("active");}
+function saveAll(){appData.qrCode=document.getElementById("f-qrCode").value;localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));var st=document.getElementById("save-status");st.textContent="已保存";st.classList.add("saved");setTimeout(function(){st.textContent="未保存";st.classList.remove("saved");},2500);toast("保存成功！前台已更新");}
+function markDirty(){document.getElementById("save-status").textContent="未保存";}
+function preview(){saveAll();window.open("index.html","_blank");}
+function exportData(){appData.qrCode=document.getElementById("f-qrCode").value;var blob=new Blob([JSON.stringify(appData,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wei-coach-"+new Date().toISOString().slice(0,10)+".json";a.click();toast("已导出 JSON");}
+function importData(input){var file=input.files[0];if(!file)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);appData=d;localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));populate();renderCoaches();toast("导入成功");}catch(err){toast("导入失败，格式错误");}};r.readAsText(file);}
+function resetData(){if(!confirm("确定恢复默认？所有数据将丢失"))return;appData=JSON.parse(JSON.stringify(DEFAULT_DATA));localStorage.removeItem(STORAGE_KEY);populate();renderCoaches();toast("已恢复默认");}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2500);}
+function esc(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>

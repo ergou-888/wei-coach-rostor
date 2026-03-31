@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>嵬·教练花名册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg-deep:#050508;--bg-card:rgba(15,15,25,0.85);--text-primary:#f0f0f5;--text-muted:#6a6a80;--border:rgba(255,255,255,0.06);--cyan:#00e5ff;--magenta:#ff2d95;--gold:#ffc800;--purple:#9d4edd;--diamond:#b9f2ff;--platinum:#e8e8e8;--gold-t:#d4af37;--wechat:#07C160;--urgent:#ff6b35}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--text-primary);font-family:'Noto Serif SC',serif;min-height:100vh;overflow-x:hidden}
+.bg-layer{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg-layer::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg at 50% 50%,rgba(157,78,221,0.08) 0deg,rgba(0,229,255,0.06) 90deg,rgba(255,45,149,0.08) 180deg,rgba(255,200,0,0.06) 270deg,rgba(157,78,221,0.08) 360deg);animation:rotateBg 60s linear infinite}
+.bg-layer::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(157,78,221,0.25) 0%,transparent 50%),radial-gradient(ellipse 60% 50% at 80% 90%,rgba(0,229,255,0.2) 0%,transparent 50%),radial-gradient(ellipse 70% 40% at 70% 20%,rgba(255,45,149,0.15) 0%,transparent 50%)}
+@keyframes rotateBg{to{transform:rotate(360deg)}}
+.particles{position:absolute;inset:0;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--cyan);opacity:0.4;animation:float 15s infinite ease-in-out}
+.particle:nth-child(2n){background:var(--magenta);animation-delay:-3s}
+.particle:nth-child(3n){background:var(--gold);animation-delay:-6s}
+.particle:nth-child(4n){background:var(--purple);animation-delay:-9s}
+@keyframes float{0%,100%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.container{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:40px 20px}
+header{text-align:center;margin-bottom:40px}
+.logo{font-size:clamp(32px,8vw,52px);font-weight:900;background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 33%,var(--magenta) 66%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;text-shadow:0 0 60px rgba(157,78,221,0.4);animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{filter:brightness(1.2)}}
+.subtitle{font-size:12px;color:var(--text-muted);letter-spacing:6px;margin-top:10px;font-family:'Space Mono',monospace;text-transform:uppercase}
+.hidden-slogan{opacity:0.2;font-size:10px;color:var(--text-muted);font-family:'Space Mono',monospace;letter-spacing:4px;margin-top:14px;transition:opacity 0.3s}
+.hidden-slogan:hover{opacity:0.5}
+.hero-cta{background:linear-gradient(135deg,rgba(255,107,53,0.15),rgba(255,45,149,0.1));border:1px solid rgba(255,107,53,0.3);border-radius:20px;padding:24px;margin:24px 0;text-align:center}
+.hero-cta-title{font-size:16px;color:var(--urgent);font-weight:700;margin-bottom:8px}
+.hero-cta-text{font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.hero-cta-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:linear-gradient(135deg,var(--urgent),#ff8c42);border-radius:25px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all 0.3s;animation:pulse2 2s infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0.4)}50%{box-shadow:0 0 0 10px rgba(255,107,53,0)}}
+.hero-cta-btn:hover{transform:scale(1.05)}
+.tier-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tier-tab{padding:10px 20px;border-radius:25px;border:1px solid var(--border);background:rgba(255,255,255,0.02);color:var(--text-muted);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;cursor:pointer;transition:all 0.3s;backdrop-filter:blur(4px)}
+.tier-tab:hover{background:rgba(255,255,255,0.05);transform:translateY(-2px)}
+.tier-tab.active,.tier-tab.active-d{border-color:var(--diamond);color:var(--diamond);background:rgba(185,242,255,0.1);box-shadow:0 0 20px rgba(185,242,255,0.2)}
+.tier-tab.active-p{border-color:var(--platinum);color:var(--platinum);background:rgba(232,232,232,0.08);box-shadow:0 0 20px rgba(232,232,232,0.15)}
+.tier-tab.active-g{border-color:var(--gold-t);color:var(--gold-t);background:rgba(212,175,55,0.1);box-shadow:0 0 20px rgba(212,175,55,0.2)}
+.tier-section{margin-bottom:50px}
+.tier-section.hidden{display:none}
+.tier-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px}
+.tier-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.tier-icon.diamond{background:conic-gradient(from 0deg,var(--diamond),#7dd3fc,var(--diamond));box-shadow:0 0 30px rgba(185,242,255,0.5);animation:iconPulse 2s ease-in-out infinite}
+.tier-icon.platinum{background:conic-gradient(from 0deg,var(--platinum),#a8a8a8,var(--platinum));box-shadow:0 0 25px rgba(232,232,232,0.4)}
+.tier-icon.gold{background:conic-gradient(from 0deg,var(--gold-t),#fbbf24,var(--gold-t));box-shadow:0 0 25px rgba(212,175,55,0.4)}
+@keyframes iconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.tier-name{font-size:22px;font-weight:700}
+.tier-name.diamond{color:var(--diamond);text-shadow:0 0 20px rgba(185,242,255,0.5)}
+.tier-name.platinum{color:var(--platinum)}
+.tier-name.gold{color:var(--gold-t);text-shadow:0 0 15px rgba(212,175,55,0.4)}
+.coaches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.coach-card{background:var(--bg-card);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);backdrop-filter:blur(12px);position:relative}
+.coach-card::before{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.1) 50%,transparent 60%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.4s}
+.coach-card:hover::before{opacity:1}
+.coach-card:hover{transform:translateY(-6px) scale(1.01)}
+.coach-card.diamond:hover{box-shadow:0 20px 50px rgba(185,242,255,0.2),0 0 0 1px rgba(185,242,255,0.25)}
+.coach-card.platinum:hover{box-shadow:0 20px 50px rgba(232,232,232,0.15),0 0 0 1px rgba(232,232,232,0.2)}
+.coach-card.gold:hover{box-shadow:0 20px 50px rgba(212,175,55,0.2),0 0 0 1px rgba(212,175,55,0.25)}
+.coach-photo{position:relative;height:180px;overflow:hidden}
+.coach-photo img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.coach-card:hover .coach-photo img{transform:scale(1.08)}
+.coach-photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(135deg,rgba(157,78,221,0.15),rgba(0,229,255,0.1))}
+.tier-badge{position:absolute;top:10px;right:10px;padding:4px 12px;border-radius:15px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(8px)}
+.tier-badge.diamond{background:rgba(185,242,255,0.25);color:var(--diamond);border:1px solid rgba(185,242,255,0.4)}
+.tier-badge.platinum{background:rgba(232,232,232,0.2);color:var(--platinum);border:1px solid rgba(232,232,232,0.3)}
+.tier-badge.gold{background:rgba(212,175,55,0.2);color:var(--gold-t);border:1px solid rgba(212,175,55,0.3)}
+.coach-body{padding:16px}
+.coach-name{font-size:18px;font-weight:700;margin-bottom:6px;background:linear-gradient(135deg,var(--cyan),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.coach-mbti{display:inline-block;padding:3px 10px;border-radius:12px;background:rgba(157,78,221,0.12);border:1px solid rgba(157,78,221,0.25);color:var(--purple);font-size:10px;font-family:'Space Mono',monospace;letter-spacing:1px;margin-bottom:8px}
+.coach-motto{font-size:12px;color:var(--text-muted);font-style:italic;margin-bottom:12px;line-height:1.5;padding-left:12px;border-left:2px solid var(--magenta)}
+.coach-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{padding:10px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid var(--border)}
+.stat-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-family:'Space Mono',monospace;margin-bottom:3px}
+.stat-value{font-size:11px;color:var(--text-primary);font-weight:600;line-height:1.4}
+.coach-price{font-size:20px;font-weight:700;color:var(--gold);text-align:center;padding:10px;background:linear-gradient(135deg,rgba(255,200,0,0.08),transparent);border-radius:10px;margin-bottom:12px}
+.coach-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{padding:4px 10px;border-radius:12px;font-size:10px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);color:var(--cyan);transition:all 0.2s}
+.tag:nth-child(2n){background:rgba(255,45,149,0.08);border-color:rgba(255,45,149,0.15);color:var(--magenta)}
+.tag:nth-child(3n){background:rgba(157,78,221,0.08);border-color:rgba(157,78,221,0.15);color:var(--purple)}
+.consult-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 16px;background:linear-gradient(135deg,var(--wechat),#059a4d);border-radius:10px;cursor:pointer;transition:all 0.3s;border:none;color:#fff;font-size:12px;font-family:'Noto Serif SC',serif;font-weight:600}
+.consult-btn:hover{transform:scale(1.02);box-shadow:0 4px 20px rgba(7,193,96,0.4)}
+.consult-btn:active{transform:scale(0.98)}
+.consult-btn svg{width:18px;height:18px;fill:currentColor}
+.trust-badges{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:40px 0;padding:20px;background:rgba(255,255,255,0.02);border-radius:16px;border:1px solid var(--border)}
+.trust-badge{text-align:center}
+.trust-badge-num{font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.trust-badge-label{font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace;margin-top:4px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(12px)}
+.modal-overlay.show{display:flex}
+.modal-content{background:rgba(20,20,35,0.95);border:1px solid var(--border);border-radius:24px;padding:28px;text-align:center;max-width:320px;width:90%;animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:16px;color:var(--wechat)}
+.modal-qr{width:200px;height:200px;margin:0 auto;background:rgba(0,0,0,0.3);border-radius:16px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--border);overflow:hidden}
+.modal-qr img{width:100%;height:100%;object-fit:cover}
+.modal-close{margin-top:18px;padding:10px 20px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px;color:var(--text-muted);cursor:pointer;font-family:'Space Mono',monospace;font-size:11px;transition:all 0.2s}
+.modal-close:hover{border-color:var(--cyan);color:var(--cyan)}
+footer{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:11px;font-family:'Space Mono',monospace;border-top:1px solid var(--border);margin-top:40px}
+@media(max-width:768px){
+.container{padding:24px 12px}
+.logo{letter-spacing:4px}
+.coaches-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.coach-photo{height:160px}
+.coach-body{padding:14px}
+.coach-name{font-size:16px}
+.coach-price{font-size:18px}
+.tier-tabs{gap:6px}
+.tier-tab{padding:8px 14px;font-size:10px}
+.hero-cta{padding:18px}
+.trust-badges{gap:16px}
+}
+@media(max-width:480px){
+.coaches-grid{grid-template-columns:1fr;gap:14px}
+.coach-photo{height:200px}
+.tier-header{gap:10px}
+.tier-name{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="bg-layer">
+  <div class="particles" id="particles"></div>
+</div>
+<div class="container">
+  <header>
+    <h1 class="logo">嵬·教练花名册</h1>
+    <p class="subtitle">WEI COACHING ROSTER</p>
+    <p class="hidden-slogan">中国不能没有越野跑</p>
+  </header>
+  <div class="hero-cta">
+    <div class="hero-cta-title">🔥 限时优惠 · 首节体验立减500元</div>
+    <div class="hero-cta-text">预约即享专业体能评估 + 个性化训练方案</div>
+    <button class="hero-cta-btn" onclick="showQR()">立即预约 · 限时优惠</button>
+  </div>
+  <div class="trust-badges">
+    <div class="trust-badge"><div class="trust-badge-num">500+</div><div class="trust-badge-label">学员已报名</div></div>
+    <div class="trust-badge"><div class="trust-badge-num">98%</div><div class="trust-badge-label">好评率</div></div>
+    <div class="trust-badge"><div class="trust-badge-num">50+</div><div class="trust-badge-label">赛事冠军</div></div>
+  </div>
+  <div class="tier-tabs">
+    <button class="tier-tab active" onclick="filterTier('all',this)">全部</button>
+    <button class="tier-tab" onclick="filterTier('diamond',this)">💎 钻石</button>
+    <button class="tier-tab" onclick="filterTier('platinum',this)">💎 铂金</button>
+    <button class="tier-tab" onclick="filterTier('gold',this)">🏅 黄金</button>
+  </div>
+  <main id="main-content"></main>
+  <footer>嵬·教练花名册 © 2026 | 专业越野跑教练平台</footer>
+</div>
+<div class="modal-overlay" id="qr-modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-title">微信扫码咨询</div>
+    <div class="modal-qr" id="modal-qr">请上传二维码</div>
+    <button class="modal-close" onclick="closeModal()">关闭</button>
+  </div>
+</div>
+<script>
+var DEFAULT_DATA={qrCode:"",coaches:[
+{id:"c1",name:"姚妙",tier:"diamond",photo:"https://img2.baidu.com/it/u=3147390932,1522231525&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=667",achievements:"UTMB三冠王 ITRA世界前列",specialties:"长距离越野 高海拔适应",price:"3500元/课时",tags:["越野跑","耐力训练","高海拔"],mbti:"ISTJ",motto:"不被定义的人生才有无限可能"},
+{id:"c2",name:"贾俄仁加",tier:"diamond",photo:"https://img0.baidu.com/it/u=3693031614,2488444741&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",achievements:"2018 UTMB CCC组冠军",specialties:"马拉松 越野跑 速度训练",price:"3200元/课时",tags:["速度训练","马拉松","越野技术"],mbti:"ENTP",motto:"突破极限从每一次训练开始"},
+{id:"c3",name:"向付召",tier:"diamond",photo:"https://img1.baidu.com/it/u=3823047695,1513390616&fm=253&fmt=auto&app=138&f=JPEG?w=400&h=400",achievements:"UTMB亚洲女子第一",specialties:"女子越野 长距离耐力",price:"3000元/课时",tags:["女子训练","长距离","耐力"],mbti:"INFJ",motto:"山野之间找到真实的自己"},
+{id:"c4",name:"运艳桥",tier:"platinum",photo:"https://img2.baidu.com/it/u=3823047695,1513390616&fm=253&fmt=auto&app=138&f=JPEG?w=400&h=400",achievements:"中国越野跑先驱 多项冠军",specialties:"越野技术 户外生存",price:"2000元/课时",tags:["越野技术","户外生存","领队"],mbti:"ESTP",motto:"经验是最好的老师"},
+{id:"c5",name:"张伟强",tier:"platinum",photo:"https://img0.baidu.com/it/u=3693031614,2488444741&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",achievements:"巨人之旅330公里亚洲纪录",specialties:"超长距离 心理建设",price:"1800元/课时",tags:["超长距离","心理建设","耐力"],mbti:"INTJ",motto:"74小时的坚持换来永恒的记忆"},
+{id:"c6",name:"陈盆滨",tier:"platinum",photo:"https://img1.baidu.com/it/u=3823047695,1513390616&fm=253&fmt=auto&app=138&f=JPEG?w=400&h=400",achievements:"首位中国UTMB完赛者",specialties:"极限挑战 耐力训练",price:"1600元/课时",tags:["极限挑战","耐力","毅力"],mbti:"ISFP",motto:"每一步都是对自我的超越"},
+{id:"c7",name:"邢如伶",tier:"gold",photo:"https://img2.baidu.com/it/u=3823047695,1513390616&fm=253&fmt=auto&app=138&f=JPEG?w=400&h=400",achievements:"国内多项百公里冠军",specialties:"百公里赛事 入门指导",price:"800元/课时",tags:["百公里","入门指导","赛事策略"],mbti:"ESFJ",motto:"安全完赛是最重要的目标"},
+{id:"c8",name:"蒋汶利",tier:"gold",photo:"https://img0.baidu.com/it/u=3693031614,2488444741&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",achievements:"TORX百公里女子冠军",specialties:"女子越野 社群运营",price:"700元/课时",tags:["女子越野","社群","基础训练"],mbti:"ENFP",motto:"野够了才知道自己多强大"},
+{id:"c9",name:"白斌",tier:"gold",photo:"https://img1.baidu.com/it/u=3823047695,1513390616&fm=253&fmt=auto&app=138&f=JPEG?w=400&h=400",achievements:"极限探险家 南极马拉松",specialties:"极限探险 耐力挑战",price:"600元/课时",tags:["极限探险","耐力","意志力"],mbti:"ISTP",motto:"世界很大用脚步去丈量"}
+]};
+var STORAGE_KEY="WeiCoachData",appData=null;
+function loadData(){try{var s=localStorage.getItem(STORAGE_KEY);if(s){var d=JSON.parse(s);return{qrCode:d.qrCode||"",coaches:d.coaches||DEFAULT_DATA.coaches};}}catch(e){}return DEFAULT_DATA;}
+function esc(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function showQR(){var modal=document.getElementById("qr-modal"),qr=document.getElementById("modal-qr");if(appData&&appData.qrCode){qr.innerHTML='<img src="'+appData.qrCode+'" alt="微信二维码">';}else{qr.textContent="请上传二维码";}modal.classList.add("show");}
+function closeModal(e){if(e&&e.target!==e.currentTarget)return;document.getElementById("qr-modal").classList.remove("show");}
+function createParticles(){var c=document.getElementById("particles"),i;for(i=0;i<25;i++){var p=document.createElement("div");p.className="particle";p.style.left=Math.random()*100+"%";p.style.animationDelay=Math.random()*15+"s";p.style.animationDuration=(12+Math.random()*8)+"s";c.appendChild(p);}}
+function render(){appData=loadData();var grid=document.getElementById("main-content");grid.innerHTML="";var tiers=[{id:"diamond",name:"钻石教练",icon:"💎"},{id:"platinum",name:"铂金教练",icon:"💎"},{id:"gold",name:"黄金教练",icon:"🏅"}],labels={diamond:"钻石",platinum:"铂金",gold:"黄金"};tiers.forEach(function(tier){var tc=appData.coaches.filter(function(c){return c.tier===tier.id;});if(tc.length===0)return;var s=document.createElement("section");s.className="tier-section";s.dataset.tier=tier.id;s.innerHTML='<div class="tier-header"><div class="tier-icon '+tier.id+'">'+tier.icon+'</div><span class="tier-name '+tier.id+'">'+tier.name+'</span></div><div class="coaches-grid">'+tc.map(function(c){return renderCard(c,labels[c.tier]);}).join("")+'</div>';grid.appendChild(s);});}
+function renderCard(c,t){var ph=c.photo?'<img src="'+c.photo+'" alt="'+esc(c.name)+'" onerror="this.parentElement.innerHTML=\'<div class=\\'coach-photo-placeholder\\'>'+esc(c.name[0])+'</div>\'">':'<div class="coach-photo-placeholder">'+esc(c.name[0])+'</div>';var tg=(c.tags||[]).slice(0,4).map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join("");return'<div class="coach-card '+c.tier+'"><div class="coach-photo">'+ph+'<span class="tier-badge '+c.tier+'">'+t+'</span></div><div class="coach-body"><div class="coach-name">'+esc(c.name)+'</div><div class="coach-mbti">'+esc(c.mbti)+'</div><div class="coach-motto">"'+esc(c.motto)+'"</div><div class="coach-stats"><div class="stat"><div class="stat-label">战绩</div><div class="stat-value">'+esc(c.achievements)+'</div></div><div class="stat"><div class="stat-label">擅长点</div><div class="stat-value">'+esc(c.specialties)+'</div></div></div><div class="coach-price">'+esc(c.price)+'</div><div class="coach-tags">'+tg+'</div><button class="consult-btn" onclick="showQR()"><svg viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg>点我咨询</button></div></div>';}
+function filterTier(tier,btn){document.querySelectorAll(".tier-tab").forEach(function(t){t.className="tier-tab";});if(tier!=="all"){btn.classList.add("active-"+tier);}else{btn.classList.add("active");}document.querySelectorAll(".tier-section").forEach(function(s){if(tier==="all"||s.dataset.tier===tier){s.classList.remove("hidden");}else{s.classList.add("hidden");}});}
+createParticles();render();
+</script>
+</body>
+</html>
